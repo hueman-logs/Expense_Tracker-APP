@@ -1,35 +1,35 @@
 # Expense Tracker — Android App
 
-A student Android application designed to help users record and organize everyday income and expenses.
+A Kotlin Android student project for recording and organizing daily expenses.
 
-## Project objectives
-- Simplify daily transaction recording.
-- Organize spending by category and date.
-- Present a clear overview of income, expenses and balance.
+## Features
+- Record an expense with amount (INR), reason, category, bank label and optional description.
+- View transaction history grouped by month.
+- View total spending and category-wise analytics.
+- Manage locally stored bank-account labels (no bank integration).
+- Switch between light and dark appearance.
+- Generate and share a PDF expense statement.
+- First-use tutorial and setup.
 
-## Features described in the existing project documentation
-- Add, edit and delete transactions.
-- Categorize transactions and view balances.
-- Monthly PDF statement export.
-- Light and dark appearance modes.
-- Offline local storage.
-
-These features are documented by the project author; this repository review did not independently run or validate the application.
+## Technology
+Kotlin, Jetpack Compose, Material 3, Room (2.8.4), Android Studio and Gradle.
+The recovered source targets API 37 and specifies minimum API 26. The About screen says 1.5, while the Gradle versionName is 1.0.
 
 ## Repository contents
-- [app-debug.apk](app-debug.apk) — archived Android debug build.
-- README.md — project overview.
+- [app-debug.apk](app-debug.apk): archived Android debug build.
+- [source-preview/](source-preview/): selected original Kotlin data-layer files recovered from the source archive.
+- README.md: project documentation.
 
-**Source availability:** The Android Studio project source is not currently present in this repository. The APK is a build artifact, not the source code. Language, libraries and SDK requirements will be documented after the original source archive is recovered.
+The source-preview is not the full buildable Android Studio project. Full source import is pending. The APK has not been compared with or rebuilt from the recovered source.
+
+## Design
+The Room database stores Expense and Bank entities. DAO interfaces provide insertion and reactive query operations. The UI observes database flows and displays the records. PDF export uses Android PdfDocument and FileProvider.
 
 ## Demonstration
-For an interview or demonstration, show the app running on a suitable test device with fictional sample transactions. Useful examples include the transaction entry screen, balance overview, monthly report and dark mode.
+Use fictional entries on a test device to demonstrate expense entry, history, analytics and statement export. No personal bank details or transactions are required.
 
-## Learning areas
-Android application development, user-interface design, transaction management and debugging.
-
-## Future ideas
-Budget planning, analytics, cloud backup and currency selection.
-
-## Status
-Archived debug build; current runtime behavior has not been independently verified.
+## Known limitations / next steps
+- No verified income-tracking or expense editing feature in this source version.
+- PDF export is titled Monthly Expense Statement but currently receives the full expense list; monthly filtering and multi-page layout remain improvements.
+- Database migration uses destructive fallback, which may erase existing records; a production version should implement migrations.
+- The project has been reviewed statically; no build or device test was performed here.
